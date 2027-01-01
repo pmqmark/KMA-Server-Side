@@ -44,7 +44,10 @@ applicationCtrl.DownloadApplicationPdf = async (req, res) => {
     res.send(pdf);
   } catch (error) {
     console.log(error);
-    res.status(500).json({ msg: "Failed to generate PDF" });
+    // res.status(500).json({ msg: "Failed to generate PDF" });
+    res
+      .status(500)
+      .json({ msg: "Failed to generate PDF", error: error.message });
   }
 };
 
