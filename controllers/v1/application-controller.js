@@ -54,7 +54,6 @@ applicationCtrl.DownloadApplicationPdf = async (req, res) => {
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
-// Set the default timezone to IST
 dayjs.tz.setDefault("Asia/Kolkata");
 
 // Application CRUD

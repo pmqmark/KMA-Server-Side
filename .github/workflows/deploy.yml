@@ -18,7 +18,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 18
           cache: npm
 
       - name: Install dependencies
@@ -76,6 +76,9 @@ jobs:
             else
               echo "Dependencies unchanged -> skipping npm ci"
             fi
+
+             # Download Chrome for Puppeteer (skips if already there)
+            npx puppeteer browsers install chrome
 
             if pm2 describe "$APP_NAME" > /dev/null 2>&1; then
               pm2 restart "$APP_NAME" --update-env
